@@ -71,31 +71,20 @@ agent_created: true
 1. 按决策树定位场景。
 2. 新主题先确认归属；续课先读最近日志。
 3. 给框架/坐标 → 讲当前这一小块 → 配内联示意图 → 记录进度 → 出题。
-4. 记录在 `<产出根>/memory/YYYY-MM-DD.md`（append-only），格式见 `references/progress-tracking.md`。
+4. 记录在 `agent-work/memory/YYYY-MM-DD.md`（append-only），格式见 `references/progress-tracking.md`。
 5. 用户答题后，先点评再决定推进；卡住的地方就是下一站要补的。
 
 ## 产出位置（铁律）
 
-本 skill 产生的所有文件只写进工作区的 `<产出根>/`，不落项目根目录，也不写进其他智能体的产出目录。
-
-**`<产出根>` 按当前客户端取值**（一个客户端只占一个文件夹）：
-
-| 客户端 | `<产出根>` |
-|---|---|
-| Qoder | `.qoder-work/` |
-| Trae | `.trae-work/` |
-| WorkBuddy | `.workbuddy-work/` |
-| 其他/不确定 | 沿用工作区里已存在的 `.*-work/` 目录；都没有就按工具名建一个 `<工具名>-work/` |
-
-判断方法：看你当前运行在哪个客户端，或工作区里已有哪个 `*-work/` 目录。拿不准就直接问用户一句“产出放哪个目录”。
+本 skill 产生的所有文件只写进工作区的 `agent-work/`（所有智能体、所有客户端共用的统一产出目录），不落项目根目录，也不写进客户端私有目录（如 `.workbuddy/`）。
 
 | 内容 | 位置 |
 |---|---|
-| 课程网页（**仅用户明确要求时**才产出） | `<产出根>/lessons/<线前缀>-NN-主题.html`；一次性课 `临时-<主题>.html` |
-| 进度日志 | `<产出根>/memory/YYYY-MM-DD.md`（append-only）、长期笔记 `<产出根>/memory/MEMORY.md` |
-| 外部材料存档与批注网页 | `<产出根>/outputs/` |
+| 课程网页（**仅用户明确要求时**才产出） | `agent-work/lessons/<线前缀>-NN-主题.html`；一次性课 `临时-<主题>.html` |
+| 进度日志 | `agent-work/memory/YYYY-MM-DD.md`（append-only）、长期笔记 `agent-work/memory/MEMORY.md` |
+| 外部材料存档与批注网页 | `agent-work/outputs/` |
 
-不主动新增子目录；`<产出根>/` 下 `lessons/`、`memory/`、`outputs/` 三个够用。目录不存在时先创建。首次在一个新客户端使用时，把最终选定的 `<产出根>` 告诉用户。
+不主动新增子目录；`agent-work/` 下 `lessons/`、`memory/`、`outputs/` 三个够用。目录不存在时先创建。
 
 ## 资源
 
